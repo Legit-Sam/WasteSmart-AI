@@ -1,0 +1,64 @@
+'use client'
+
+import { useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { AlertTriangle, RefreshCw } from 'lucide-react'
+
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
+  useEffect(() => {
+    console.error('Application error:', error)
+  }, [error])
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="max-w-md w-full text-center">
+        <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <AlertTriangle className="w-8 h-8 text-red-600" />
+        </div>
+        
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">Something went wrong!</h2>
+        
+        <p className="text-gray-600 mb-8 leading-relaxed">
+          We apologize for the inconvenience. An unexpected error occurred while processing your request.
+        </p>
+        
+        <div className="space-y-4">
+          <Button
+            onClick={reset}
+            className="w-full bg-wastesmart-primary hover:bg-wastesmart-secondary"
+            size="lg"
+          >
+            <RefreshCw className="mr-2 w-5 h-5" />
+            Try Again
+          </Button>
+          
+          <Button
+            onClick={() => window.location.href = '/'}
+            variant="outline"
+            className="w-full"
+            size="lg"
+          >
+            Go to Homepage
+          </Button>
+        </div>
+        
+        {process.env.NODE_ENV === 'development' && (
+          <details className="mt-8 text-left">
+            <summary className="text-sm text-gray-500 cursor-pointer mb-2">
+              Error Details (Development)
+            </summary>
+            <pre className="text-xs bg-gray-100 p-4 rounded-lg overflow-auto text-gray-800">
+              {error.message}
+            </pre>
+          </details>
+        )}
+      </div>
+    </div>
+  )
+}
